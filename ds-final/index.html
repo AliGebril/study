@@ -5179,7 +5179,7 @@ fitWindow();
 
 // The online copy updates itself. version.txt sits beside the page and holds the current revision.
 // A downloaded file never goes online: this whole part is skipped there.
-const REV='4181640bc5',REVDATE='31 Dec 2026, 18:28';
+const REV='f1cfe0b0e7',REVDATE='31 Dec 2026, 18:36';
 $('#rev').innerHTML=B('Last update|آخر تحديث')+' <span dir="ltr">'+REVDATE+'</span>';
 if(/^https?:$/.test(location.protocol)){
  $('#rev').innerHTML+=' · '+B('updates itself|بتتحدّث لوحدها');
@@ -5207,17 +5207,20 @@ if(/^https?:$/.test(location.protocol)){
  function back(){
   let p=null;try{p=JSON.parse(sessionStorage.getItem(mem)||'null');sessionStorage.removeItem(mem)}catch{}
   if(!p)return;if(p.to!==REV)refused=p.to; // never reload twice for the same revision
+  if(location.hash)history.replaceState(null,'',url); // or the link would scroll the page away from the saved place
   const f=folds();if(p.open?.length===f.length)f.forEach((d,i)=>{d.open=!!p.open[i]});
   const el=p.id&&document.getElementById(p.id);
   if(el){for(let d=el.closest('details');d;d=d.parentElement.closest('details'))d.open=true;
-   const put=()=>scrollBy({top:el.getBoundingClientRect().top-p.y,behavior:'instant'});requestAnimationFrame(()=>{put();requestAnimationFrame(put)})}
+   let hands=false;for(const t of ['pointerdown','keydown','wheel','touchstart'])addEventListener(t,()=>{hands=true},{once:true,passive:true});
+   const put=()=>{if(!hands)scrollBy({top:el.getBoundingClientRect().top-p.y,behavior:'instant'})};
+   requestAnimationFrame(()=>{put();requestAnimationFrame(put)});for(const ms of [150,500,1200])setTimeout(put,ms);document.fonts?.ready.then(put)}
   if(p.to===REV){box.innerHTML=B('The page has been updated.|الصفحة اتحدّثت.');box.hidden=false;setTimeout(()=>{if(!ready)box.hidden=true},5000)}
  }
  box.addEventListener('click',()=>{if(ready)renew();else box.hidden=true});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!ready&&Date.now()-looked>20000)look()});
  setInterval(()=>{
   if(ready){if(!busy()&&(document.hidden||Date.now()-last>45000))renew()}
-  else if(!document.hidden&&Date.now()-looked>120000)look()
+  else if(!document.hidden&&Date.now()-looked>60000)look()
  },3000);
  history.scrollRestoration='manual';back();look()
 }
