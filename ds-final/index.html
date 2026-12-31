@@ -5179,9 +5179,10 @@ fitWindow();
 
 // The online copy updates itself. version.txt sits beside the page and holds the current revision.
 // A downloaded file never goes online: this whole part is skipped there.
-const REV='28a8e2aabe',REVDATE='31 Dec 2026, 18:07';
+const REV='4181640bc5',REVDATE='31 Dec 2026, 18:28';
 $('#rev').innerHTML=B('Last update|آخر تحديث')+' <span dir="ltr">'+REVDATE+'</span>';
 if(/^https?:$/.test(location.protocol)){
+ $('#rev').innerHTML+=' · '+B('updates itself|بتتحدّث لوحدها');
  const box=$('#fresh'),mem='cmps103_final_f26_place',folds=()=>all('main details'),top=()=>$('.topbar').getBoundingClientRect().bottom;
  let ready='',last=Date.now(),looked=0,refused='';
  const took=()=>{last=Date.now()};
