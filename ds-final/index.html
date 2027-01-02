@@ -523,6 +523,12 @@ html[lang=ar] .askhelp{align-self:flex-end}html[lang=ar] .askhelp[open]{align-se
 .bt td,.bt th{text-align:start}.bt td:first-child{font-weight:700;white-space:nowrap}html[lang=ar] .bt td,html[lang=ar] .bt th{line-height:1.85}
 @media(max-width:740px){.bt td:first-child{white-space:normal}}
 #foundations>.card+.studyAnchor{margin-top:12px}
+@media(min-width:901px){.openq .askrow{grid-template-columns:1.3fr .55fr 1.35fr 1.5fr}}
+.askterm small{display:block;font-family:'Noto Sans',sans-serif;font-weight:600;color:var(--mut);margin-bottom:3px}
+.openbox{margin:10px 0;padding:11px 13px;border-radius:12px;background:var(--gold);color:var(--ink);display:grid;gap:7px;font-size:14px;line-height:1.65}
+.openbox h4,.openbox p{margin:0}.openbox h4{color:var(--warn);font-size:14px}.openbox i{font-style:normal;font-weight:700;color:var(--warn)}
+html[lang=ar] .openbox{direction:rtl;text-align:right;font-family:'Noto Sans Arabic','Noto Sans';line-height:1.95}
+.asks code,.openbox code{white-space:nowrap}
 
 /* Type and spacing follow the GENS110 reference: 15 px copy, 14 px options, 13.7 px sidebar, 76 px header.
    Noto Sans draws larger than Cairo at the same size, so do not raise these to match numbers by eye. */
@@ -1073,7 +1079,7 @@ The complexity of search in a BST is always O(logN).
 A stable insertion sort has better complexity than an unstable insertion sort.
 For the same data set an m-way tree (where e.g. m=5) has less levels than an AVL tree. This is why the number of comparisons when searching for a certain element is always less.
 The best case complexity of pivot sort is equal to the worst case complexity of heap sort.`);
-f22[19].flag='Use the lecture shorthand “no difference between best and worst comparison counts”.';
+f22[19].why+=' The lecture means that the best and the worst case need the same number of comparisons.';
 const no='None of above',on='O(N)|O(1)|O(logN)|None of the above',log='N|Log N|N log N|None of the above';
 const h24=huff('EOLMZY',[150,120,45,40,35,20]),h22=huff('YMLEXA',[40,60,80,150,50,100]);
 const runmerge='Split at each decrease. Merge run 1 with run 1, then run 2 with run 2, and so on.';
@@ -1102,7 +1108,7 @@ sentinel search has better complexity than sequential search as it has less comp
 only full or complete tree can be represented by one dimensional array
 complexity of building a heap is always less than nlogn
 in external sort when data is larger than the main memory, external disk memories are used instead of main memory`);
-s24[1]=tf(s24[1].q,true,'Lec 8 balanced two-way merge uses a fourth file to distribute while writing. This saves a separate redistribution pass. The student copy marked False.',{flag:'Consider the balanced two-way merge from the course.'});
+s24[1]=tf(s24[1].q,true,'Lec 8 balanced two-way merge uses a fourth file to distribute while writing. This saves a separate redistribution pass. The student copy marked False.');
 s24[2].flag='“Connected” here means a direct edge.';
 s24[18].flag='Count parent comparisons in successive insertions for n > 1.';
 const rep='Replacement data. The recall does not preserve the input.',sarr=[1,7,8,10,14,21,32,62,78,90],g24=graph({G:[27,92],A:[124,25],D:[124,160],B:[238,89]},'GA4 GD1 DA2 DB7 AB2');
@@ -1160,8 +1166,8 @@ paper('f22','Fall 2022','Full scan · 23 Jan 2023. Original 90 points, full mark
  part('Sorting, searching & probing',[
  fcq('Given the following content of the two files F1 and F2\nF1: 2,14,27,1,39,43,30\nF2: 11,23,25,8,24,37,5,91\nThen the result of merging them during external sort will be','2 14 27 1 39 43 30 11 23 25 8 24 37 5 91|2 14 27 11 23 25 1 39 43 30 8 24 37 5 91|2 11 14 23 25 27 1 8 24 37 39 43 30 5 91',3,runmerge+' The last run is 5 30 91.'),
  fcq('Using binary search to find 7 in the following list, the sequence of elements checked is','14, 8, 7|21, 81, 36|14, 7',2,'Indices 4 then 1 give 14 then 7.',{fig:strip([4,7,8,10,14,21,36,62,81,91])}),
- fcq('In hashing quadratic probing is used to find a free location. If the 2nd probed address is 20, then the next address to probe will be','29|50|26',0,'Lecture 9 does not count the home slot. Probe 2 gave 20, so probe 3 adds 3²: 20 + 9 = 29. Sheet 6 counts home as probe 1. That gives 20 + 2² = 24, which is not an option.',{flag:'No official key. The lecture’s count gives 29. “None of above” is accepted for the Sheet 6 count. No wrap assumed.',alt:['None of above']}),
- fcq('To express how much a list of numbers are “sorted” the number of inversions in the list is calculated. For the following list that should be sorted in descending order the number of inversions is','14|6|10',0,'Count later larger keys for each position. 6+3+3+1+0+1+0 = 14.',{fig:strip([3,20,17,45,63,10,39]),flag:'The annotated circle conflicts with the handwritten sum. Count all pairs.'}),
+ fcq('In hashing quadratic probing is used to find a free location. If the 2nd probed address is 20, then the next address to probe will be','29|50|26',0,'Lecture 9 does not count the home slot. Probe 2 gave 20, so probe 3 adds 3²: 20 + 9 = 29. Sheet 6 counts home as probe 1. That gives 20 + 2² = 24, which is not an option.',{flag:'No table size is given. Do not wrap around.',alt:['None of above']}),
+ fcq('To express how much a list of numbers are “sorted” the number of inversions in the list is calculated. For the following list that should be sorted in descending order the number of inversions is','14|6|10',0,'Count later larger keys for each position. 6+3+3+1+0+1+0 = 14. On the scanned copy the circled answer and the handwritten sum do not agree, so we counted every pair.',{fig:strip([3,20,17,45,63,10,39])}),
  fpass('Insertion',false,'20 90 39 17 10 23 63 54|17 20 39 10 23 63 54 90|17 20 90 39 10 23 54 63',2),
  fpass('Selection',true,'17 20 90 39 23 63 54 10|90 20 17 39 10 23 63 54|20 17 90 39 10 23 54 63',1),
  fpass('Bubble',true,'90 17 20 39 10 23 63 54|90 17 20 63 39 10 23 54|90 63 17 20 39 10 23 54',1),
@@ -1202,7 +1208,7 @@ paper('s22','Spring 2022','Student-solved recall · missing options converted to
  mc('In an m-Way tree if m increases depth of tree','Decreases|Stays the same|A or b|None',2,'Increasing capacity can reduce the minimum depth or leave it unchanged.'),
  mc('How many traversals would be done (if data was sorted) with a bubble sort algorithm (considering it has “sorted” flag)','0|1|2|None',1,'A single pass detects no swaps.'),
  mc('Complexity of a breadth first traversal on a BST','O(n)|O(log n)|O(n²)|None',0,'Enqueue and dequeue each node once.'),
- mc('A hash function uses quadratic probing, the 3rd probed address was 10, what is the value of the next address?','40|19|26|None',2,'Lecture 9 does not count the home slot. Probe 3 gave 10, so probe 4 adds 4²: 10 + 16 = 26 (C). Sheet 6 counts home as probe 1, which gives 10 + 3² = 19 (B).',{alt:['19'],flag:'No official key. The lecture’s count gives 26. 19 is accepted for the Sheet 6 count. No wrap assumed.'})]),
+ mc('A hash function uses quadratic probing, the 3rd probed address was 10, what is the value of the next address?','40|19|26|None',2,'Lecture 9 does not count the home slot. Probe 3 gave 10, so probe 4 adds 4²: 10 + 16 = 26 (C). Sheet 6 counts home as probe 1, which gives 10 + 3² = 19 (B).',{alt:['19'],flag:'No table size is given. Do not wrap around.'})]),
  part('Passes & heap',[
  item('Using selection sort, sorting descendingly and putting largest element first. What would be the array after the first pass?',pseq('Selection',spring,true),'Swap 90 with 17.',{flag:missingOptions}),
  item('Using insertion sort, sorting ascendingly and putting largest element first. What would be the array after the first pass?',pseq('Insertion',spring,false,true),'The sorted suffix starts at 54. Insert 63 to its right.',{flag:missingOptions}),
@@ -1454,7 +1460,7 @@ F ~ If a queue is implemented as a circular list then the complexity of ListQueu
 F ~ The best case complexity of search in a hash table is N. ~ In the best case the key is in its home address, so one probe is enough. That is O(1).
 F ~ The improvements made to quick (pivot) sort make its performance always better than heap sort. ~ A better pivot makes a bad split less likely, not impossible. The word “always” makes it false.
 T ~ The complexity of checking if two nodes are adjacent in a graph of n nodes represented by the adjacency list of A[n] is O(n). ~ You walk along the list of one node. It can hold up to n − 1 neighbours.
-T ~ Shell sort completes sorting in less than k traversals, where k is the size of the increment used. ~ The lecture halves k after every traversal. k = 4 gives 4, 2, 1, which is 3 traversals. k = 5 gives 5, 2, 1, again 3. This is less than k for every k from 3 up. ~ Not settled. For k = 1 or 2 the two numbers are equal, and the student’s copy says False. Both answers are accepted. ~ False
+T ~ Shell sort completes sorting in less than k traversals, where k is the size of the increment used. ~ The lecture halves k after every traversal. k = 4 gives 4, 2, 1, which is 3 traversals. k = 5 gives 5, 2, 1, again 3. This is less than k for every k from 3 up. ~  ~ False
 T ~ The stack ADT can be represented by a linked list and one pointer that points to the last element pushed. ~ push and pop work only at the top, so one pointer is enough.
 F ~ Shell sort has always the best complexity. ~ It depends on the increments. In the lecture’s table heap and quick sort win at n = 2000.
 T ~ Bubble sort can complete sorting after one traversal only. ~ It can, when the data is already sorted and the sorted flag is used. The word is “can”, not “always”.
@@ -1464,7 +1470,7 @@ F ~ To improve the performance of quick sort the pivot is taken as the average o
  five('A data set of size n is considered “almost sorted” if the number of inversions (x) is less than 20% n.\nFor the following data set (that should be sorted in descending order):\n55, 30, 17, 54, 60, 38, 40, 9, 42, 75\nthe number of inversions is:','4|10|11|12',4,'For each key count the larger keys after it: 2 + 6 + 6 + 2 + 1 + 3 + 2 + 2 + 1 + 0 = 25.',{fig:strip(q21)}),
  five('The best suitable sorting algorithm to use for this data set would be:','Quick Sort|Selection Sort|Heap Sort|Shell Sort',3,'25 inversions is far more than 20% of 10, so the set is not almost sorted. For small n the lecture’s table (slide 74) has the lowest count for Shell sort. Heap and quick sort win only at n = 2000. There is no official key. The student’s copy chose Heap Sort and wrote “not sure”.',{flag:'The data set is the one in question 21.'}),
  five('In hashing to avoid the collision problem after wrap around, the following should solve this problem:','Quadratic probing|A table of size equal to an odd number|A table of size equal to a prime number|A and C',2,'Lecture 9 says it in these words: to avoid collision after wrap around, table size is taken a prime number. Quadratic probing acts after a collision has happened. There is no official key. The student’s copy chose “A and C”.'),
- five('For the same data size n, building an m-way tree instead of an AVL tree causes the depth of the tree to:','increases|decreases|remain the same|B or C',3,'A node can hold more keys, so the depth can go down. With few keys it may stay as it was.'),
+ five('For the same data size n, building an m-way tree instead of an AVL tree causes the depth of the tree to:','increases|decreases|remain the same|B or C',3,'A node can hold more keys, so the depth can go down. With few keys it may stay as it was. Lecture 7 adds that an m-way tree is not necessarily balanced, so a badly built one can be deeper. Older finals still use “the same or decreased”, so B or C is the better choice.'),
  five('Using binary search to find 40 in the following list\nThe sequence of elements checked in the list is:','21, 10, 81, 62|4, 14, 10, 36|14, 62, 21, 36|14, 8, 7, 81',2,'Indices 4, 7, 5, 6 hold 14, 62, 21, 36. Then lo passes hi and 40 is not in the list.',{fig:strip([4,7,8,10,14,21,36,62,81,91])})],2),
  part('Question 3 · replacements for 26–30',[
  seqQ('Minimum spanning tree with Prim, starting at A. Give the vertices in the order they join the tree.',weighted(g25,'A',true).order,'Edges = '+seq(weighted(g25,'A',true).edges)+'. Total weight '+weighted(g25,'A',true).cost+'.','',ours),
@@ -1504,7 +1510,7 @@ void Get_P(int range) {
   Get_P(range / 10);
 }`);
 paper('s26','Spring 2026','The newest final, from a student’s memory. 33 graded questions. The recall keeps the wording but loses most of the data, so replaced numbers, trees and graphs are marked. Questions 13–15 were forgotten. No official key or weights, so each question is worth one point here.',[
- part('True or false',tfs(`T ~ The best case complexity of Heap sort is exactly O(NlogN) ~ Slide 18 gives O(n log n) for building plus O(n log n) for the reheap-down passes. With different keys no input makes it cheaper than this order. ~ Not settled. If all keys are equal it drops to O(n), and slide 18 adds that the actual cost is “much better”. Both answers are accepted. ~ False
+ part('True or false',tfs(`T ~ The best case complexity of Heap sort is exactly O(NlogN) ~ Slide 18 gives O(n log n) for building plus O(n log n) for the reheap-down passes. With different keys no input makes it cheaper than this order. ~  ~ False
 F ~ Complexity of sentinel search is 50% better than that of sequential search ~ Each step has one test less, but the search still looks at up to n keys. Both are O(n).
 T ~ Complexity of ArrList : Add( Item T , int pos) is O(N) ~ Adding at the front moves every key one place.
 T ~ Complexity of Bag Arr : Add(Item) is O(1) ~ A bag has no order, so the item goes in the next free place.
@@ -1531,7 +1537,7 @@ F ~ Complexity of AVL inorder traversal is O(log N) while BST is O(N) ~ Both vis
  item('Given F0, use external merge sort. F1 and F2 are used. What is the total number of Open file for Read operations?\nF0: 12, 5, 30, 8, 21, 17, 3, 26. The memory holds 2 elements. The sorted runs go straight to F1 and F2 in turn, and every merge writes to F0.','6','4 runs need 2 merges. Open F0 to sort, F1 and F2 to merge, F0 to split again, F1 and F2 to merge: 1 + 2 + 1 + 2.',{flag:'Replacement data. The recall does not say where the sorted runs are written. We follow slides 91 and 92. On slides 105 and 106 all runs go to F1 first and are split after that, which adds one more open.'}),
  seqQ('Min heap of the given data. Insert the keys one at a time and give the array.',heap(d26,true).a,'In a min heap the parent is the smaller one. '+heap(d26,true).states.map(s=>seq(s.a)).join(' → '),strip(d26),new26)]),
  part('One tree',[
- mc('What is the type of the tree?','M-way|Complete|full|None',0,'A binary search tree is an m-way search tree with m = 2. It is not full, because 10 and 14 have one child. It is not complete, because the last two levels have gaps. There is no official key. If “M-way” was meant as a node with several keys, the answer is None, so both are accepted.',{alt:['None']}),
+ mc('What is the type of the tree?','M-way|Complete|full|None',0,'A binary search tree is an m-way search tree with m = 2. It is not full, because 10 and 14 have one child. It is not complete, because the last two levels have gaps.',{alt:['None']}),
  seqQ('pre order traversal',walk(t26,'pre'),'Node, left, right.'),
  seqQ('post order traversal',walk(t26,'post'),'Left, right, node.'),
  seqQ('in order traversal',walk(t26),'Left, node, right. In a BST the keys come out sorted.'),
@@ -2191,19 +2197,49 @@ function strategyCard(){
   '<h4>'+B('The last 25 minutes|آخر 25 دقيقة')+'</h4><p>'+B('Blank items first. Guess them unless the paper says a wrong answer loses marks. Then reread the underlined word in every true or false statement. Then recheck the direction of each sorting pass.|الأول جاوب أي سؤال سايبه فاضي، حتى بالتخمين، إلا لو الورقة كاتبة إن الغلط بينقّص درجات. بعدها اقرا تاني الكلمة اللي تحتها خط في كل جملة صح وغلط. وبعدين راجع اتجاه كل باس في السورتينج.')+'</p></div></div></article>'
 }
 
+// Five exam questions with no official key and two defensible answers. Grading accepts both (q.alt).
+// One list feeds the card in the ten-traps section and the box that appears under the question after Submit.
+const openPoints=[
+ {ids:['s26-0'],at:'Spring 2026 · question 1',q:'The best case complexity of Heap sort is exactly O(NlogN)',pick:'True',other:'False',
+  why:'Slide 18 gives O(n log n), and with different keys no input is cheaper than that.|سلايد 18 بيقول O(n log n)، ولو الأرقام مختلفة مفيش ليستة بتاخد أقل من كده.',
+  but:'If all the keys are equal nothing moves, and the cost is O(n). Do not mix it with “the number of comparisons to build a heap is exactly n log n”. That one is False.|لو كل الأرقام متساوية مفيش حاجة بتتحرك، والتكلفة بتبقى O(n). وما تخلطهاش بالجملة اللي بتتكلم عن عدد مقارنات بناء الهيب، لأن دي غلط.'},
+ {ids:['f25-14'],at:'Fall 2025 · question 15',q:'Shell sort completes sorting in less than k traversals, where k is the size of the increment used.',pick:'True',other:'False',
+  why:'The lecture halves k after every pass. For k = 4 the passes use 4, 2 and 1. That is 3 passes, and 3 is less than 4.|المحاضرة بتقسم k على 2 بعد كل باس. لو k بـ4، الباسات بتستخدم 4 وبعدها 2 وبعدها 1. يعني 3 باسات، و3 أقل من 4.',
+  but:'For k = 1 or k = 2 the number of passes equals k, so it is not less.|لو k بـ1 أو 2، عدد الباسات بيساوي k، مش أقل منها.'},
+ {ids:['s26-24'],at:'Spring 2026 · question 25',q:'What is the type of the tree? (M-way, Complete, full, None)',pick:'M-way',other:'None',
+  why:'A binary search tree is an m-way search tree with m = 2. This tree is not full and not complete.|الباينري سيرش تري هي M-way بس m فيها بـ2. والتري دي لا Full ولا Complete.',
+  but:'“M-way” may have meant nodes with several keys. This is the least certain one of the five.|ممكن يكون المقصود بـM-way نود فيها كذا رقم. ده أقل واحد مضمون في الخمسة.'},
+ {ids:['f22-35'],at:'Fall 2022 · question 36',q:'Quadratic probing: the 2nd probed address is 20. What is the next address?',pick:'29',other:'None of above',
+  why:'In Lecture 9 the home address does not count as a probe. So the next one is probe 3, and 20 + 3² = 29.|في محاضرة 9 المكان الأصلي مش بيتحسب محاولة. يبقى اللي جاي هو المحاولة 3، و`20 + 9 = 29`.',
+  but:'Sheet 6 counts the home address as probe 1. Then the next one is 20 + 2² = 24, and 24 is not in the options.|شيت 6 بيحسب المكان الأصلي محاولة رقم 1. ساعتها اللي جاي `20 + 4 = 24`، و24 مش في الاختيارات.'},
+ {ids:['s22-28'],at:'Spring 2022 · question 29',q:'Quadratic probing: the 3rd probed address was 10. What is the next address?',pick:'26',other:'19',
+  why:'The same rule from Lecture 9. The next one is probe 4, and 10 + 4² = 26.|نفس قاعدة محاضرة 9. اللي جاي هو المحاولة 4، و`10 + 16 = 26`.',
+  but:'With the count of Sheet 6 it is 10 + 3² = 19. In the exam you can ask the TA: “Does the home address count as a probe?”|بطريقة عدّ شيت 6 بتبقى `10 + 9 = 19`. وفي الامتحان ممكن تسأل المعيد: «المكان الأصلي محسوب محاولة؟»'}];
+const openRows=o=>'<p><i>'+bi('Choose','اختار')+'</i> <b dir="ltr" lang="en">'+esc(o.pick)+'</b></p><p><i>'+bi('Why','ليه؟')+'</i> '+B(o.why)+'</p><p><i>'+bi('Why some say','ليه ممكن تبقى')+' <bdi lang="en">'+esc(o.other)+'</bdi></i> '+B(o.but)+'</p>';
+function openCard(){
+ return '<article class="asks openq" id="open-questions"><h3>'+bi('Five questions with no settled answer','5 أسئلة إجابتهم مش محسومة')+'</h3><p class="asksnote">'+bi('There is no official key for these five, and both answers can be defended. The page marks both as correct. That does not mean both are right in the exam, so choose the first one.','الخمسة دول مفيش ليهم إجابة رسمية، وكل إجابة من الاتنين ليها سبب. الصفحة بتحسب لك الاتنين صح. بس ده مش معناه إن الاتنين صح في الامتحان، فاختار الأولى.')+'</p>'+
+  openPoints.map(o=>'<div class="askrow"><b class="askterm" dir="ltr" lang="en"><small>'+esc(o.at)+'</small>'+esc(o.q)+'</b>'+openRows(o)+'</div>').join('')+'</article>'
+}
+function openBox(k){
+ const o=openPoints.find(o=>o.ids.includes(k));if(!o)return '';
+ return '<div class="openbox"><h4>'+bi('Not settled: two answers are accepted here','مش محسومة: الصفحة بتقبل إجابتين هنا')+'</h4>'+openRows(o)+'</div>'
+}
 // Points students argued about before the exam, each settled from this term's slides. Shown at the top of the ten traps.
 function arguedCard(){
  const rows=[
   ['Best sort for a small list that is not almost sorted','Shell sort.|الشيل سورت.','Slide 74 of the sorting lecture has the lowest number of loops for Shell sort up to 1000 keys. Heap and quick sort win at 2000. This is question 22 of Fall 2025.|سلايد 74 في محاضرة السورتينج فيه أقل عدد لفات للشيل سورت لحد 1000 رقم. والهيب والكويك بيكسبوا عند 2000. ده سؤال 22 في خريف 2025.'],
   ['The number of comparisons needed to build a heap is exactly n log n','False.|غلط.','It is always less. The first key needs no comparison, and the early keys climb a short tree.|العدد دايمًا أقل. أول رقم مش محتاج مقارنة، والأرقام الأولى بتطلع في تري قصيرة.'],
-  ['The best case complexity of heap sort is exactly O(n log n)','True is the better choice, but this one is not settled.|الأقرب إنها صح، بس دي لسه مش محسومة.','Slide 18 gives O(n log n), and different keys never make it cheaper. Against it: equal keys give O(n), and the same slide says the actual cost is “much better”. Notice the difference from the line above. That one is about the number of comparisons, this one is about complexity.|سلايد 18 بيقول O(n log n)، ولو الأرقام مختلفة عمرها ما بتبقى أقل من كده. واللي ضدها: لو كل الأرقام متساوية بتبقى O(n)، ونفس السلايد كاتب إن التكلفة الفعلية «much better». وخُد بالك من الفرق عن الجملة اللي فوق. دي عن الكومبلكسيتي، واللي فوق عن عدد المقارنات.'],
   ['Quadratic probing: where do I add the square?','To the last address you tried, not to the home address.|على آخر مكان جرّبته، مش على المكان الأصلي.','Lecture 9 writes: new address = collision location + probe number². Home 4 goes to 4 + 1 = 5, then to 5 + 4 = 9. Many books go to 4 + 4 = 8 instead.|محاضرة 9 كاتبة إن المكان الجديد = مكان الخبطة + مربع رقم المحاولة. لو المكان الأصلي 4، الأول `4 + 1 = 5`، وبعدها `5 + 4 = 9`. كتب كتير بتعمل `4 + 4 = 8`، وده مش نظام المادة.'],
   ['The hash function uses div and the address is larger than the table','Wrap around with mod (table size).|لفّ من الأول بـmod حجم الجدول.','Addresses 0 to 10 and ID 24: 24 div 2 = 12, then 12 mod 11 = 1. This is the last question but one of Fall 2022.|الأماكن من 0 لـ10 والرقم 24: `24 div 2 = 12`، وبعدها `12 mod 11 = 1`. ده السؤال قبل الأخير في خريف 2022.'],
   ['Get the 3 largest elements without sorting all the data','3 passes of heap sort or of selection sort.|3 باسات هيب سورت أو سيليكشن سورت.','Each pass puts one key in its final place. Slide 8 allows both ways: the smallest to the beginning, or the largest to the end. Insertion sort does not work here.|كل باس بيحط رقم واحد في مكانه النهائي. وسلايد 8 بيسمح بالطريقتين: الأصغر في الأول، أو الأكبر في الآخر. الإنسيرشن سورت مش بينفع هنا.'],
   ['External sort is improved by adding one more file','True, and it is included.|صح، وداخلة معانا.','The fourth file removes the step that splits the runs again, so files are opened less often (balanced two-way merge). Only the min heap idea on slide 95 is marked as cancelled this term.|الملف الرابع بيلغي خطوة توزيع الأجزاء من جديد، فالملفات بتتفتح مرات أقل (Balanced two-way merge). اللي مكتوب عليه ملغي الترم ده هو فكرة المين هيب بس، في سلايد 95.'],
   ['How do I avoid collisions after wrap around?','Take a prime number as the table size.|خلّي حجم الجدول رقم أولي.','Lecture 9 says it in almost the same words. Quadratic probing works after the collision, it does not prevent it. This is question 23 of Fall 2025.|محاضرة 9 كاتباها تقريبًا بنفس الكلام. الكوادراتيك بروبنج بيشتغل بعد الخبطة، مش بيمنعها. ده سؤال 23 في خريف 2025.'],
+  ['How many merge operations are needed for R sorted runs?','⌈log₂ R⌉. For 5 runs it is 3.|عدد مرات القسمة على 2 لحد ما يفضل جزء واحد. لو معاك 5 أجزاء، يبقى 3.','One operation is one pass over both files. 5 runs become 3, then 2, then 1. It depends on the number of runs, not on the number of files. This is question 34 of Fall 2025.|العملية الواحدة هي باس كامل على الملفين. الـ5 بيبقوا 3، وبعدها 2، وبعدها 1. العدد بيعتمد على الأجزاء المترتبة، مش على عدد الملفات. ده سؤال 34 في خريف 2025.'],
+  ['An m-way tree instead of an AVL tree: what happens to the depth?','It decreases or stays the same (B or C).|بيقل أو بيفضل زي ما هو (B or C).','Lecture 7 says an m-way tree can greatly reduce the height. Spring 2022 and Spring 2024 use the same idea: “the same or decreased”. In theory an unbalanced m-way tree can be deeper, and the lecture does say it is not necessarily balanced. So some choose None, but B or C fits the old papers better. This is question 24 of Fall 2025.|محاضرة 7 بتقول إن الـm-way ممكن تقلل الارتفاع كتير. وربيع 2022 وربيع 2024 فيهم نفس الفكرة: «زي ما هو أو أقل». نظريًا، لو التري مش متوازنة ممكن تبقى أعمق، والمحاضرة فعلًا كاتبة إنها مش لازم تكون متوازنة. عشان كده ناس بتختار None، بس B or C أقرب لكلام الفاينلات القديمة. ده سؤال 24 في خريف 2025.'],
+  ['An m-way tree has fewer levels, so a search always needs fewer comparisons','False.|غلط.','There are fewer nodes on the way, but every node holds more keys to compare with. The word “always” makes it false. This is statement 23 of Fall 2022.|النودز اللي بتعدّي عليها أقل، بس كل نود فيها أرقام أكتر بتقارن بيها. وكلمة always هي اللي بتخليها غلط. دي جملة 23 في خريف 2022.'],
+  ['“Considering adjacent nodes in alphabetic order”','It is the order of the neighbours at every vertex, not only the starting point.|ده ترتيب الجيران عند كل نقطة، مش نقطة البداية بس.','DFS: push the neighbours in alphabetical order, so the last one is on top and leaves first. Do not push a vertex that is already in the stack. Fall 2022, question 31 gives c e g f a i d h b, so the answer is None of above. The anti-clockwise order gives c d h g f a i e b, and that is not in the options either.|في الـDFS حط الجيران في الستاك بالترتيب الأبجدي، فآخر واحد بيبقى فوق وبيخرج الأول. وما تحطش نقطة موجودة في الستاك أصلًا. سؤال 31 في خريف 2022 بيطلع `c e g f a i d h b`، يعني None of above. ولو مشيت عكس عقارب الساعة هيطلع `c d h g f a i e b`، وده كمان مش في الاختيارات.'],
   ['DFS or BFS and the question gives no order for the neighbours','Anti-clockwise, starting from the edge you came by.|عكس عقارب الساعة، من ناحية الإيدج اللي دخلت منه.','This is the rule of the graphs lecture, slides 21 and 26. If the question says alphabetical order, follow the question.|دي قاعدة محاضرة الجراف، سلايد 21 و26. ولو السؤال قال ترتيب أبجدي، امشي ورا السؤال.']];
- return '<article class="asks argued" id="argued"><h3>'+bi('Points people argue about','نقط عليها جدل')+'</h3><p class="asksnote">'+bi('The answers come from this term’s slides. One point is still open, and it says so. There is no official answer key.','الإجابات من سلايدات الترم ده. فيه نقطة واحدة لسه مش محسومة ومكتوب عليها كده. ومفيش إجابات رسمية منشورة.')+'</p>'+
+ return '<article class="asks argued" id="argued"><h3>'+bi('Points people argue about','نقط عليها جدل')+'</h3><p class="asksnote">'+bi('The answers come from this term’s slides. The questions that are still open have their own list below.','الإجابات من سلايدات الترم ده. والأسئلة اللي لسه مش محسومة ليها قايمة لوحدها تحت.')+'</p>'+
   rows.map(r=>'<div class="askrow"><b class="askterm" dir="ltr" lang="en">'+esc(r[0])+'</b><p><i>'+bi('Answer','الإجابة')+'</i> <b>'+B(r[1])+'</b></p><p><i>'+bi('Why','ليه؟')+'</i> '+B(r[2])+'</p></div>').join('')+'</article>'
 }
 
@@ -4974,7 +5010,7 @@ const goals=Object.fromEntries([
 function plan(){
  let b=S.budget,s=S.route,g=s?[['foundations','Work through the five foundations, then trace the queue|امشِ على الخمس أساسيات واحسب انتظار الكيو', [25,50,75][b]]]:[['practice-base','Solve prerequisite checks 1–3|حل أول 3 أسئلة من مراجعة الميد',[4,7,10][b]]];
  for(const id of routeOrder[s])if(goals[id]){const [,t,...times]=goals[id];g.push([id,t,times[b],id])}
- g.push(['argued','Read the points people argue about|اقرا نقط الجدل وإجاباتها',[5,8,10][b]],['exams',b?'Sit Fall 2025, the newest printed paper|حل فاينل خريف 2025، أحدث ورقة مطبوعة معانا':'Answer Fall 2025 quickly, the newest printed paper|حل خريف 2025 بسرعة، أحدث ورقة مطبوعة معانا',[60,120,120][b],'','f25']);
+ g.push(['argued','Read the points people argue about and the five open questions|اقرا نقط الجدل والـ5 أسئلة اللي مش محسومين',[5,8,10][b]],['exams',b?'Sit Fall 2025, the newest printed paper|حل فاينل خريف 2025، أحدث ورقة مطبوعة معانا':'Answer Fall 2025 quickly, the newest printed paper|حل خريف 2025 بسرعة، أحدث ورقة مطبوعة معانا',[60,120,120][b],'','f25']);
  if(b>0)g.push(['exams','Sit Fall 2022, including the two six-point questions|حل فاينل خريف 2022 كله، حتى آخر سؤالين اللي كل واحد عليه 6 درجات',120,'','f22']);
  if(b===2)g.push(['exams','Take Apple and trace the missed passes again|حل Apple وارجع للتتبّعات الغلط',120,'','apple'],['exams','Try Mango under time, then compare both probe counts|حل Mango بالوقت وقارن عدّ المحاولات',120,'','mango'],['exams','Finish Kiwi and verify the weighted Huffman cost|حل Kiwi وراجع تكلفة هوفمان',120,'','kiwi']);
  g.push(['hard','Check the ten wording traps|جرّب العشر تريكات',[8,12,20][b]],['report','Reopen your first missed trace|ارجع لأول تتبّع غلط',[5,15,30][b]]);
@@ -4996,7 +5032,7 @@ function renderLessons(){
  $('#map').innerHTML=mapIntro();
  if(S.priorEdition)$('#plan').insertAdjacentHTML('beforebegin','<div class="remark">'+B('Your saved work is here. Replaced questions start blank. Affected papers are open for completion and earlier scores remain in My report.|إجاباتك محفوظة. الأسئلة البديلة بس هتلاقيها فاضية، والورق اللي اتغيّر مفتوح عشان تكمّله. درجات المحاولات القديمة في تقريري.')+'</div>');
  $('#study').innerHTML=sections.map(id=>{let l=lessonData[id];return '<section id="'+id+'" class="sec">'+badge(id,l.sub)+lessonLinks(id)+l.body+askGuide(id)+'<div class="check">'+head('Before you move on|راجع قبل ما تكمّل')+p(l.checks)+'</div><div id="practice-'+id+'" class="practice"></div><div class="row end">'+btn('data-complete="'+id+'"','Mark studied|خلّصت الجزء')+btn('data-break="'+(['sort','paths','rec'].includes(id)?10:5)+'"','Take a break|خد بريك')+nextLink(id)+'</div></section>'}).join('');
- $('#hard').innerHTML=badge('hard','Argued points first, then ten traps · check one word at a time|نقط الجدل الأول، وبعدها عشر تريكات · ركّز في الكلمة اللي بتقلب الإجابة')+arguedCard()+'<div class="practice" id="practice-hard"></div><div class="row end">'+nextLink('hard')+'</div>';
+ $('#hard').innerHTML=badge('hard','Argued points, five open questions, then ten traps|نقط الجدل، و5 أسئلة مش محسومة، وبعدهم عشر تريكات')+arguedCard()+openCard()+'<div class="practice" id="practice-hard"></div><div class="row end">'+nextLink('hard')+'</div>';
  $('#bonus').innerHTML=badge('bonus',bonusLesson.sub)+bonusLesson.body+askGuide('bonus')+'<div class="check">'+head('Before you move on|راجع قبل ما تكمّل')+p(bonusLesson.checks)+'</div><div id="practice-bonus" class="practice"></div>';
  for(let k in practice)renderPractice(k);
  plan();mountPlayers()
@@ -5041,7 +5077,7 @@ function question(id,i){
  if(editing)html+='<div class="revise"><span>Editing. Your graded answer stays saved until you recheck.</span><button data-recheck class="primary">Recheck</button><button data-canceledit class="quiet">Cancel</button></div>';
  if(graded){
   const full=worked(q,k);
-  html+='<div class="feedback '+(correct?'yes':'no')+(editing?' stale':'')+'">'+(editing?'<small class="lastgraded">Last graded attempt · '+(isFilled(k)?esc(S.a[k]):'blank')+'</small>':'')+'<b>'+(correct?'Correct':isFilled(k)?'Incorrect':'Blank')+' · '+(exam?(correct?q.w:0)+' / '+q.w+' · ':'')+'Answer '+esc(q.a)+'</b>'+(q.alt?' · Also accepted: '+esc(q.alt.join(' or ')):'')+(!correct&&!editing?mismatch(q,S.a[k]):'')+'<p>'+esc(q.why)+'</p>'+(full||q.model||'')+'</div>';
+  html+='<div class="feedback '+(correct?'yes':'no')+(editing?' stale':'')+'">'+(editing?'<small class="lastgraded">Last graded attempt · '+(isFilled(k)?esc(S.a[k]):'blank')+'</small>':'')+'<b>'+(correct?'Correct':isFilled(k)?'Incorrect':'Blank')+' · '+(exam?(correct?q.w:0)+' / '+q.w+' · ':'')+'Answer '+esc(q.a)+'</b>'+(q.alt?' · Also accepted: '+esc(q.alt.join(' or ')):'')+(!correct&&!editing?mismatch(q,S.a[k]):'')+'<p>'+esc(q.why)+'</p>'+openBox(k)+(full||q.model||'')+'</div>';
   if(!editing)html+='<button data-edit class="quiet">Edit answer</button>'
  }
  if(!exam&&reviewLinks[k])html+='<a class="backstudy" href="#'+reviewLinks[k]+'">Back to the example</a>';
@@ -5371,7 +5407,7 @@ fitWindow();
 
 // The online copy updates itself. version.txt sits beside the page and holds the current revision.
 // A downloaded file never goes online: this whole part is skipped there.
-const REV='551583ac58',REVDATE='2 Jan 2027, 16:17';
+const REV='fa874992c7',REVDATE='2 Jan 2027, 18:47';
 $('#rev').innerHTML=B('Last update|آخر تحديث')+' <span dir="ltr">'+REVDATE+'</span>';
 if(/^https?:$/.test(location.protocol)){
  $('#rev').innerHTML+=' · '+B('updates itself|بتتحدّث لوحدها');
